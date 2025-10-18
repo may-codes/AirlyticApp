@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{% block title %}AirLytic{% endblock %}</title>
+
+  <!-- Main CSS -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+
+  <!-- Header & Footer CSS -->
+  <style>
+    :root { 
+      --accent:#162a48; 
+      --accent-2:#2b7fff; 
+      --bg:#ffffff; 
+      --shadow:0 10px 30px rgba(15,30,60,0.12); 
+      --radius:12px; 
+    }
+
+    /* Header */
+    .site-header {
+      position: fixed;
+      top:0; left:0; right:0;
+      z-index:1200;
+      background: rgba(255,255,255,0.9);
+      backdrop-filter: blur(4px);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+      padding: 12px 20px;
+    }
+    .site-header__inner {
+      max-width: 1200px;
+      margin:0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap:12px;
+    }
+    .brand {
+      display:flex;
+      align-items:center;
+      gap:10px;
+      font-weight:800;
+      color: var(--accent);
+    }
+    .brand img { height:36px; width:auto; display:block; }
+    .brand .title { font-size:1.05rem; letter-spacing:0.2px; }
+    .main-nav { display:none !important; }
+    .hambtn {
+      display:inline-grid;
+      place-items:center;
+      background:transparent;
+      border:0;
+      cursor:pointer;
+      width:170px; height:46px; padding:6px;
+      position:relative;
+    }
+    .bars {
+      width:100%;
+      display:flex;
+      flex-direction:column;
+      gap:8px;
+      align-items:center;
+      justify-content:center;
+      padding:0 12px;
+    }
+    .bar {
+      width:55px;
+      height:3px;
+      border-radius:999px;
+      background: var(--accent);
+      transition: transform .28s cubic-bezier(.2,.9,.3,1),
+                  opacity .18s ease,
+                  background .18s;
+      box-shadow:0 0 0 1px rgba(0,0,0,0.03) inset;
+    }
+    .hambtn.open .bar:nth-child(1) { transform:translateY(8px) rotate(45deg) scaleX(1.02); }
+    .hambtn.open .bar:nth-child(2) { opacity:0; transform:scaleX(.9); }
+    .hambtn.open .bar:nth-child(3) { transform:translateY(-8px) rotate(-45deg) scaleX(1.02); }
+    .mobile-panel {
+      position:absolute;
+      right:20px; top:70px;
+      min-width:200px;
+      background: var(--bg);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding:8px;
+      display:flex;
+      flex-direction:column;
+      gap:6px;
+      transform-origin: top right;
+      opacity:0;
+      pointer-events:none;
+      transform:translateY(-8px) scale(.98);
+      transition: opacity .18s ease, transform .18s cubic-bezier(.2,.9,.3,1);
+      z-index:1200;
+    }
+    .mobile-panel.open {
+      opacity:1;
+      transform:translateY(0) scale(1);
+      pointer-events:auto;
+    }
+    .mobile-panel a {
+      display:block;
+      padding:12px 14px;
+      border-radius:8px;
+      text-decoration:none;
+      color:var(--accent);
+      font-weight:700;
+      transition: background .12s, transform .12s;
+    }
+    .mobile-panel a:hover, .mobile-panel a:focus {
+      background: rgba(43,127,255,0.06);
+      color: var(--accent-2);
+      transform:translateX(4px);
+      outline:none;
+    }
+
+    /* ===== Footer ===== */
+    footer {
+      background: var(--accent);
+      color: #e9f3ff;
+      padding: 60px 8% 30px;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .footer-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 40px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .footer-section h4 {
+      color: #a7d8ff;
+      font-size: 1.05rem;
+      margin-bottom: 12px;
+    }
+
+    .footer-section p,
+    .footer-section a,
+    .footer-section li {
+      font-size: 0.95rem;
+      color: #d2e6f5;
+      line-height: 1.6;
+    }
+
+    .footer-section ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .footer-section ul li {
+      margin-bottom: 8px;
+    }
+
+    .footer-section a:hover {
+      color: #4fd1c5;
+      text-decoration: underline;
+    }
+
+    .footer-logo {
+      width: 55px;
+      margin-bottom: 8px;
+    }
+
+    .footer-brand h3 {
+      color: #ffffff;
+      margin-bottom: 6px;
+    }
+
+    .social-icons a {
+      margin-right: 12px;
+      font-size: 1.2rem;
+      color: #a7d8ff;
+      transition: color 0.3s ease;
+    }
+
+    .social-icons a:hover {
+      color: #4fd1c5;
+    }
+
+    .footer-bottom {
+      text-align: center;
+      border-top: 1px solid #234056;
+      margin-top: 40px;
+      padding-top: 20px;
+      font-size: 0.9rem;
+      color: #b7d2e1;
+    }
+
+    @media(max-width:420px) {
+      .hambtn { width:130px; height:40px; }
+      .bar { height:5px; }
+      .mobile-panel { right:12px; top:64px; min-width:160px; }
+    }
+  </style>
+
+  {% block extra_head %}{% endblock %}
+</head>
+<body>
+  {% include 'header.html' %}
+
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+
+  {% include 'footer.html' %}
+
+  {% block scripts %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,149 @@
+{% extends 'base.html' %}
+
+{% block title %}AirVision — Air Quality Checker{% endblock %}
+
+{% block content %}
+
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+  <script src="{{ url_for('static', filename='javascript/script.js') }}" defer></script>
+
+<div id="blogContainer">
+
+  <section class="baseBox">
+    <div id="blogTitle">
+      <div class="featured-badge">FEATURED</div>
+
+      <h4 class="banner-title" id="heroTitle">
+        Studio Pley<br>
+        <span style="color: var(--blogAccent-2); font-weight: 800;">Our Curated Contents</span>
+      </h4>
+
+      <p class="banner-sub">
+        Discover our visualizations, case studies and media that explain how AirLytic turns sensor readings into clear, usable air-quality insights. Browse interactive demos, how-tos, and research breakdowns created by our team.
+      </p>
+    </div>
+  </section>
+
+  <section class="blogBox">
+    <!-- CARD 1 -->
+    <article class="blog-card"
+      data-content="K-Means clustering allows us to take vast amounts of raw air quality data and categorize them into meaningful groups based on similarity. By minimizing the distance between data points and cluster centroids, we can better understand pollution patterns. This method is widely used in environmental monitoring to reveal trends that might not be obvious through raw data alone. Communities and researchers use this to take proactive action."
+      data-link="https://www.youtube.com/watch?v=4b5d3muPQmA">
+      
+      <div class="media">
+        <img src="{{ url_for('static', filename='images/Visual.png') }}" alt="K-Means visualization" />
+        <span class="tag">Visualization</span>
+      </div>
+
+      <div class="card-body">
+        <h3 class="card-title">K-Means Clustering</h3>
+        <p class="card-desc">K-Means clustering allows us to take vast amounts of raw air quality data and categorize them into meaningful groups based on similarity. 
+          By minimizing the distance between data points and cluster centroids, we can better understand pollution patterns. This method is widely used in environmental monitoring to reveal trends that might not be obvious through raw data alone.
+           Communities and researchers use this to take proactive action.</p>
+        <div class="card-meta">
+          <div class="author"></div>
+        </div>
+        <p><a href="https://www.youtube.com/watch?v=4b5d3muPQmA">Read More</a></p>
+      </div>
+    </article>
+
+    <!-- CARD 2 -->
+    <article class="blog-card"
+      data-content="AirLytic simplifies inspection processes by automating visual monitoring and analysis. This helps reduce fatigue and human error, enabling more consistent and accurate data collection. The system is designed to support real-time responses and clear communication of results, making it a powerful tool for both local governments and communities. It’s built to adapt to different environments seamlessly."
+      data-link="https://www.airqualitynews.com/">
+
+      <div class="media">
+        <img src="{{ url_for('static', filename='images/develop.png') }}" alt="Why choose Airlytic" />
+        <span class="tag">Development</span>
+      </div>
+
+      <div class="card-body">
+        <h3 class="card-title">Why Choose AirLytic</h3>
+        <p class="card-desc">AirLytic simplifies inspection processes by automating visual monitoring and analysis. This helps reduce fatigue and human error, enabling more consistent and accurate data collection. The system is designed to support real-time responses and clear communication of results, making it a powerful tool for both local governments and communities. It’s built to adapt to different environments seamlessly.</p>
+        <div class="card-meta">
+          <div class="author"></div>
+        </div>
+        <p><a href="https://www.airqualitynews.com/">Read More</a></p>
+      </div>
+    </article>
+
+    <!-- CARD 3 -->
+    <article class="blog-card"
+      data-content="Understanding how clustering algorithms like K-Means are implemented allows us to build more accurate models for environmental monitoring. The algorithm works by iteratively refining clusters, reducing the variance within each group. This step-by-step process ensures that air quality readings are categorized accurately. It's a crucial technique for turning messy sensor data into clean and interpretable insights."
+      data-link="https://www.geeksforgeeks.org/k-means-clustering-introduction/">
+
+      <div class="media">
+        <img src="{{ url_for('static', filename='images/Learn.png') }}" alt="How it's implemented" />
+        <span class="tag">Learn</span>
+      </div>
+
+      <div class="card-body">
+        <h3 class="card-title">Explore How It's Implemented</h3>
+        <p class="card-desc">Understanding how clustering algorithms like K-Means are implemented allows us to build more accurate models for environmental monitoring. The algorithm works by iteratively refining clusters, reducing the variance within each group. This step-by-step process ensures that air quality readings are categorized accurately. It's a crucial technique for turning messy sensor data into clean and interpretable insights.</p>
+        <div class="card-meta">
+          <div class="author"></div>
+        </div>
+        <p><a href="https://www.geeksforgeeks.org/k-means-clustering-introduction/">Read More</a></p>
+      </div>
+    </article>
+  </section>
+
+  <section class="blogBox2">
+     <!-- CARD 4 -->
+    <article class="blog-card" 
+      data-content="We collect raw data from various sensors and turn it into easy-to-understand visual dashboards. This transformation allows users to quickly spot trends, pollution peaks, and safe zones. By doing so, local communities can make informed decisions to protect health and the environment. Data transparency is at the heart of our process."
+      data-link="https://www.epa.gov/outdoor-air-quality-data">
+      <div class="media">
+        <img src="{{ url_for('static', filename='images/discover.png') }}" alt="What we do with your data" />
+        <span class="tag">Discover</span>
+      </div>
+      <div class="card-body">
+        <h3 class="card-title">What We Do With Your Data</h3>
+        <p class="card-desc">We collect raw data from various sensors and turn it into easy-to-understand visual dashboards. This transformation allows users to quickly spot trends, pollution peaks, and safe zones. By doing so, local communities can make informed decisions to protect health and the environment. Data transparency is at the heart of our process.</p>
+        <div class="card-meta">
+          <div class="author">
+        </div>
+      </div>
+      <p><a href="https://www.epa.gov/outdoor-air-quality-data">Read More</a></p>
+    </article>
+
+    <!-- CARD 5 -->
+    <article class="blog-card" 
+      data-content="This case study examines air quality before and after targeted interventions in a metropolitan area. The results showed significant reductions in pollution levels, improved air clarity, and better community health outcomes. Through continuous monitoring and analysis, actionable strategies were created to sustain the improvements."
+      data-link="https://www.who.int/health-topics/air-pollution">
+      <div class="media">
+        <img src="{{ url_for('static', filename='images/a1.png') }}" alt="Air Quality Analysis" />
+        <span class="tag">Case Study</span>
+      </div>
+      <div class="card-body">
+        <h3 class="card-title">Air Quality Analysis: Metro Case Study</h3>
+        <p class="card-desc">This case study examines air quality before and after targeted interventions in a metropolitan area. The results showed significant reductions in pollution levels, improved air clarity, and better community health outcomes. Through continuous monitoring and analysis, actionable strategies were created to sustain the improvements.</p>
+        <div class="card-meta">
+          <div class="author">
+          
+        </div>
+      </div>
+       <p><a href="https://www.who.int/health-topics/air-pollution">Read More</a></p>
+    </article>
+
+    <!-- CARD 6 -->
+    <article class="blog-card" 
+      data-content="Setting up a low-cost sensor is an excellent way to start monitoring your local environment. AirLytic provides an easy-to-follow process that lets users collect, upload, and visualize real-time data. This enables community-led monitoring and empowers residents to make data-informed decisions to improve their surroundings."
+      data-link="https://share.google/7NKBApW4JpRcr8ksu">
+      <div class="media">
+        <img src="{{ url_for('static', filename='images/sensor.png') }}" alt="Practical steps" />
+        <span class="tag">How-to</span>
+      </div>
+      <div class="card-body">
+        <h3 class="card-title">Practical Steps to Capture Sensor Data</h3>
+        <p class="card-desc">Setting up a low-cost sensor is an excellent way to start monitoring your local environment. AirLytic provides an easy-to-follow process that lets users collect, upload, and visualize real-time data. This enables community-led monitoring and empowers residents to make data-informed decisions to improve their surroundings.</p>
+        <div class="card-meta">
+          <div class="author">
+          
+        </div>
+      </div>
+      <p><a href="https://share.google/7NKBApW4JpRcr8ksu" target="_blank">Read More</a></p>
+    </article>
+  </section>
+</div>
+{% endblock %}

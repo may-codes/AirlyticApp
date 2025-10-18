@@ -1,0 +1,140 @@
+{% extends 'base.html' %}
+
+{% block title %}About Us — AirLytic{% endblock %}
+
+{% block content %}
+<div class="about-wrap" id="page">
+
+  <!-- HERO -->
+  <section class="about-hero" aria-labelledby="hero-heading">
+    <div class="about-hero-left">
+      <div class="eyebrow" aria-hidden="true"></div>
+      <h1 id="hero-heading" class="about-title">
+        About Us <span style="color: #00ccff; ;">AirLytic</span>
+      </h1>
+      <p class="about-hero-sub">
+        We design intuitive analytics and beautiful visualizations that transform raw air-sensor data
+        into trustworthy, actionable insights for communities, researchers, and policy makers.
+      </p>
+    </div>
+
+    <div class="about-hero-art">
+  <img 
+    src="{{ url_for('static', filename='images/team.png') }}" 
+    alt="Air quality visualization illustration" 
+    class="hero-illustration"
+  />
+</div>
+
+  </section>
+
+  <!-- INTRO -->
+  <section class="about-intro" aria-label="intro-lead">
+    <h2>Innovative Software Solutions for the Future</h2>
+    <p>
+      We build robust analytics and visualizations for air quality, turning sensor readings
+      into clear, actionable insights for communities and decision-makers.
+    </p>
+  </section>
+
+  <!-- GOALS, MISSION, VISION -->
+  <section class="about-gmv" aria-label="Goals Mission Vision">
+    <div class="about-viewport" id="aboutGmvViewport" tabindex="0" aria-roledescription="carousel">
+      <div class="about-vtrack" id="aboutVtrack" role="group">
+
+        <!-- GOALS -->
+        <article id="slide-0" class="about-gmv-card" data-idx="0">
+          <h1 class="about-gmv-title">Goals</h1>
+          <p>
+            Deliver transparent, reliable air quality products that empower users and communities with timely insights and clear actions.
+            We aim for clarity, accuracy, and accessibility in every dashboard and report.
+          </p>
+          <p class="about-muted-label">Key objectives:</p>
+          <ul class="about-muted-list">
+            <li>Provide real-time, locally-relevant sensor data with clear uncertainty bounds.</li>
+            <li>Make air-quality knowledge accessible through plain-language explanations and visual storytelling.</li>
+            <li>Support community action by surfacing health-relevant thresholds and suggested responses.</li>
+            <li>Maintain high data integrity through automated QA and model validation.</li>
+          </ul>
+        </article>
+
+        <!-- MISSION -->
+        <article id="slide-1" class="about-gmv-card" data-idx="1">
+          <h3 class="about-gmv-title">Mission</h3>
+          <p>
+            To democratize air quality information using data, AI, and beautiful visual experiences so people can breathe smarter and live healthier.
+          </p><br>
+          <ul class="about-muted-list">
+            <li>Partner with local communities and researchers to co-design meaningful metrics and UX.</li>
+            <li>Combine low-cost sensor networks with rigorous calibration and machine learning.</li>
+            <li>Deliver tools tailored to residents, health workers, and policymakers.</li>
+            <li>Operate transparently with open data and clear documentation.</li>
+          </ul>
+        </article>
+
+        <!-- VISION -->
+        <article id="slide-2" class="about-gmv-card" data-idx="2">
+          <h3 class="about-gmv-title">Vision</h3>
+          <p>
+            A world where communities have accessible environmental intelligence — leading to cleaner air, healthier lives, and better policies.
+          </p><br>
+          <ul class="about-muted-list">
+            <li>Neighborhoods monitor their air and take action.</li>
+            <li>Policymakers use hyperlocal data to prioritize interventions.</li>
+            <li>Communities are empowered with educational resources.</li>
+            <li>Science and civic tech collaborations improve public health.</li>
+          </ul>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- TEAM -->
+  <section class="about-team" aria-label="Our Dedicated Team">
+    <h3>Our Dedicated Team</h3>
+    <div class="about-team-grid" role="list">
+
+      <div class="about-member" role="listitem" data-member="0">
+        <input class="about-avatar-input" id="avatarInput-0" type="file" accept="image/*">
+        <div class="about-avatar" data-input="avatarInput-0">
+          <img src="{{ url_for('static', filename='images/nv.png') }}" alt="Nove">
+          <div class="about-camera"></div>
+          <div class="about-remove-btn">✕</div>
+        </div>
+        <h4>Nove</h4>
+        <p class="about-role">Frontend Developer</p>
+        <div class="about-quote" contenteditable="true">“Designing accessible interfaces is at the heart of what I build.”</div>
+      </div>
+
+      <div class="about-member" role="listitem" data-member="1">
+        <input class="about-avatar-input" id="avatarInput-1" type="file" accept="image/*">
+        <div class="about-avatar" data-input="avatarInput-1">
+          <img src="{{ url_for('static', filename='images/trish.png') }}" alt="Trisha">
+          <div class="about-camera"></div>
+          <div class="about-remove-btn">✕</div>
+        </div>
+        <h4>Trisha</h4>
+        <p class="about-role">Frontend Developer</p>
+        <div class="about-quote" contenteditable="true">“Front-end development is where logic meets art — every pixel has a purpose, and every line of code should feel invisible to the user.”</div>
+      </div>
+
+      <div class="about-member" role="listitem" data-member="2">
+        <input class="about-avatar-input" id="avatarInput-2" type="file" accept="image/*">
+        <div class="about-avatar" data-input="avatarInput-2">
+          <img src="{{ url_for('static', filename='images/may (2).jpg') }}" alt="May">
+          <div class="about-camera"></div>
+          <div class="about-remove-btn">✕</div>
+        </div>
+        <h4>May</h4>
+        <p class="about-role">Full-Stack Developer</p>
+        <div class="about-quote" contenteditable="true">“I bridge design and logic to craft seamless user experiences.”</div>
+      </div>
+
+    </div>
+  </section>
+
+</div>
+
+<script src="{{ url_for('static', filename='js/about.js') }}"></script>
+{% endblock %}

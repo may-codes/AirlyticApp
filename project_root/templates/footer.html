@@ -1,0 +1,45 @@
+<footer class="footer">
+  <div class="footer-container">
+    <!-- Company Info -->
+    <div class="footer-section footer-brand">
+      <img src="{{ url_for('static', filename='images/thislogo.png') }}" alt="Airlytic Logo" class="footer-logo">
+      <h3>Airlytic</h3>
+      <p>Empowering communities with real-time air quality insights for a cleaner, smarter future.</p>
+    </div>
+
+    <!-- Quick Links -->
+    <div class="footer-section footer-links">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="{{ url_for('home') }}">Home</a></li>
+        <li><a href="{{ url_for('about') }}">About</a></li>
+        <li><a href="{{ url_for('services') }}">Services</a></li>
+        <li><a href="{{ url_for('contact') }}">Contact</a></li>
+      </ul>
+    </div>
+
+    <!-- Data & Acknowledgment -->
+    <div class="footer-section footer-data">
+      <h4>Data & Acknowledgment</h4>
+      <p>Air quality data and insights are powered by <a href="https://www.kaggle.com/" target="_blank">Kaggle</a> datasets and environmental monitoring resources.</p>
+      <p>We acknowledge the open data community for enabling data-driven environmental awareness.</p>
+    </div>
+
+    <!-- Contact -->
+    <div class="footer-section footer-contact">
+      <h4>Connect With Us</h4>
+      <p>Email: <a href="mailto:team@airlytic.com">team@airlytic.com</a></p>
+      <div class="social-icons">
+        <a href="#"><i class="fab fa-twitter"></i></a>
+        <a href="#"><i class="fab fa-linkedin"></i></a>
+        <a href="#"><i class="fab fa-github"></i></a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom Bar -->
+  <div class="footer-bottom">
+    <p>&copy; 2025 Airlytic. All rights reserved.</p>
+    <p>Designed with 🌿 by the Airlytic Team</p>
+  </div>
+</footer>

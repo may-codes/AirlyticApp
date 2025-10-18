@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AirVision — Air Quality Checker</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+  <script src="{{ url_for('static', filename='javascript/script.js') }}" defer></script>
+  <link href='https://cdn.boxicons.com/fonts/basic/boxicons.min.css' rel='stylesheet'>
+  <style>
+    /* Minimal styling for demo */
+    .metrics .metric strong {
+      transition: color 0.2s;
+    }
+    .metric-bar-container {
+      margin-top: 5px;
+    }
+  </style>
+</head>
+<body>
+  <!-- <header class="header">
+    <div class="container">
+      <div class="logo"><img id="logo_img"src="{{ url_for('static', filename='images/thislogo.png') }}">Airlytic</div>
+      <nav class="nav">
+        <a href="#">Home</a>
+        <a href="#">About Us</a>
+        <a href="#">Services</a>
+        <a href="#">Blog</a>
+        <a href="#">Contact Us</a>
+      </nav>
+      <div class="menu-icon">☰</div>
+      butngan ug navbar kay para if sa phone tan awon
+    </div>
+  </header> -->
+  
+{% include 'header.html' %}
+
+  <div class="rectangle-container">
+    <header class="input-header">
+      <h1>Check Your Air Quality</h1>
+      <p>Answer a few questions about your environment to get personalized air quality insights.</p>
+    </header>
+
+    <section class="live-analysis">
+
+      <div class="score-container">
+        <div class="score-info">
+          <span class="emoji">😊</span>
+          <h3>Excellent Air Quality</h3>
+          
+          <p class="note"></p>
+        </div>
+
+        <div class="metrics">
+          <h2><i class='bxr bxs-chart-bar-columns' style='color:#0a1fde'></i> Your Data:  </h2>
+          <div class="metric">Fine Particulate Matter: <strong class="val-pm25"></strong>
+            <div class="metric-bar-container">
+              <progress id="bar-pm25" value="0" max="100"></progress>
+              <div class="metric-bar-label"><span id="text-pm25">0 µg/m³</span></div>
+            </div>
+          </div>
+
+          <div class="metric">Coarse Particulate Matter: <strong class="val-pm10"></strong>
+            <div class="metric-bar-container">
+              <progress id="bar-pm10" value="0" max="100"></progress>
+              <div class="metric-bar-label"><span id="text-pm10">0 µg/m³</span></div>
+            </div>
+          </div>
+
+          <div class="metric">Nitrogen Oxides / Dioxide: <strong class="val-nox">0 ppb</strong>
+            <div class="metric-bar-container">
+              <progress id="bar-nox" value="0" max="100"></progress>
+              <div class="metric-bar-label"><span id="text-nox">0 ppb</span></div>
+            </div>
+          </div>
+
+          <div class="metric">Sulfur Dioxide: <strong class="val-so2">0 ppb</strong>
+            <div class="metric-bar-container">
+              <progress id="bar-so2" value="0" max="100"></progress>
+              <div class="metric-bar-label"><span id="text-so2">0 ppb</span></div>
+            </div>
+          </div>
+
+          <div class="metric">Volatile Organic Compounds: <strong class="val-voc">0 µg/m³</strong>
+            <div class="metric-bar-container">
+              <progress id="bar-voc" value="0" max="100"></progress>
+              <div class="metric-bar-label"><span id="text-voc">0 µg/m³</span></div>
+            </div>
+          </div>
+
+          <div class="metric">Carbon Monoxide: <strong class="val-co">1 ppm</strong>
+            <div class="metric-bar-container">
+              <progress id="bar-co" value="0" max="100"></progress>
+              <div class="metric-bar-label"><span id="text-co">0 ppm</span></div>
+            </div>
+          </div>
+<div class="metric">Nitrogen Dioxide (NO₂): <strong class="val-no2">0 ppb</strong>
+  <div class="metric-bar-container">
+    <progress id="bar-no2" value="0" max="100"></progress>
+    <div class="metric-bar-label"><span id="text-no2">0 ppb</span></div>
+  </div>
+</div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Input Form -->
+   <div class="input-tips-grid">
+  <div class="input-card">
+    <div class="input-input">
+  <i class="bxr bx-trees" style="color: #0a1fde; font-size: 48px; background-color: #e3e6ff; border-radius:10px;"></i>
+
+    <h1>Environmental Assessment</h1>
+    <p>Adjust the sliders to describe your surroundings and assess your air quality.</p>
+    </div>
+    <div id="form-area"></div>
+
+    <button id="check-btn">Analyze My Air Quality</button>
+
+  </div>
+
+   <div id="tips" class="tips-box">
+  <h3>Quick Tips</h3>
+  <ul id="tips-list"></ul>
+
+  <h3>Health Protection</h3>
+  <ul class="health-tips">
+    <li>🏠 Keep windows closed during high pollution</li>
+    <li>🌱 Use indoor plants to purify air naturally</li>
+    <li>💨 Consider air purifiers for bedrooms</li>
+    <li>🚶‍♂️ Exercise outdoors when air is clean</li>
+  </ul>
+</div>
+
+<div id="tips1" class="tips-box1">
+  <div class="achievement-box">
+    <h3><i class='bxr  bx-trophy-star'  style='color:#0d0d0c'></i> Achievements</h3>
+    <p>Track your progress and milestones in improving your air quality awareness!</p>
+    <div class="achievement-card">
+      <div class="icon"><i class='bxr  bx-science'  style='color:#4e4f43'></i> </div>
+      <div class="text">
+        <h3>Air Quality Expert</h3>
+        <p>Completed comprehensive air analysis</p>
+      </div>
+    </div>
+
+    <div class="achievement-card">
+      <div class="icon"><i class='bxr  bx-x-shield'  style='color:#4e4f43'></i> </div>
+      <div class="text">
+        <h3>Health Awareness</h3>
+        <p>Engaged with tips to improve air quality</p>
+      </div>
+    </div>
+
+ <div class="achievement-card">
+      <div class="icon"><i class='bxr  bx-leaf'  style='color:#4e4f43'></i> </div>
+      <div class="text">
+        <h4>Environment Advocate</h4>
+        <p>By being a true advocate</p>
+      </div>
+    </div>
+  </div>
+
+ <div class="recommendation-box">
+<h3><i class='bxr  bx-user-square'  style='color:#4e4f43'></i> Personal Recommendations</h3>
+    <p>Based on your inputs, here are some tailored tips to improve your air quality awareness and health:</p>
+
+    <div class="recommendation-card">
+      <div class="icon"><i class='bxr  bx-medical-kit'  style='color:#4e4f43'></i> </div>
+      <div class="text">
+        <h4>Health Protection</h4>
+        <p>Use public transport or carpool to reduce emissions.</p>
+        <p>Avoid using harsh chemical cleaners; opt for natural alternatives.</p>
+      </div>
+    </div>
+
+<div class="recommendation-card">
+      <div class="icon"><i class='bxr  bx-home-heart'  style='color:#4e4f43'></i>  </div>
+      <div class="text">
+        <h4>Indoor Air Quality</h4>
+        <p>Ventilate your home regularly to reduce indoor pollutants.</p>
+        <p>Use air purifiers with HEPA filters to improve indoor air quality.</p>
+      </div>
+    </div>
+  </div>
+  </div>
+
+  
+</div>
+
+  <script>
+    const pollutants = [
+      { id: 'pm25', question: 'Is the air around you hazy or clear?', technical: 'Fine Particulate Matter (PM2.5)', value: 0, unit: 'µg/m³', maxValue: 150 },
+      { id: 'pm10', question: 'Do you notice a lot of dust outside?', technical: 'Coarse Particulate Matter (PM10)', value: 0, unit: 'µg/m³', maxValue: 250 },
+      { id: 'nox', question: 'Are there many vehicles or factories nearby?', technical: 'Nitrogen Oxides (NOx)', value: 0, unit: 'ppb', maxValue: 300 },
+      { id: 'so2', question: 'Do you smell something like burning or matches?', technical: 'Sulfur Dioxide', value: 0, unit: 'ppb', maxValue: 200 },
+      { id: 'voc', question: 'Do you use a lot of cleaning sprays, paints, or air fresheners?', technical: 'Volatile Organic Compounds (VOCs)', value: 0, unit: 'ppb', maxValue: 300 },
+      { id: 'co', question: 'Are you near traffic or enclosed garages?', technical: 'Carbon Monoxide', value: 0, unit: 'ppm', maxValue: 20 },
+      { id: 'no2',question: 'Do you often smell strong exhaust fumes nearby?',technical: 'Nitrogen Dioxide (NO₂)',value: 0,unit: 'ppb',maxValue: 200}
+    ];
+
+    function getEmoji(pollutant, value) {
+  let thresholds;
+
+  // Define thresholds per pollutant (units: µg/m³ or ppm/ppb as noted)
+  switch (pollutant.toLowerCase()) {
+    case 'pm25':
+      thresholds = { excellent: 15, fair: 35 }; // µg/m³
+      break;
+    case 'pm10':
+      thresholds = { excellent: 45, fair: 100 }; // µg/m³
+      break;
+    case 'no2':
+      thresholds = { excellent: 25, fair: 75 }; // µg/m³
+      break;
+    case 'so2':
+      thresholds = { excellent: 40, fair: 100 }; // µg/m³
+      break;
+    case 'co':
+      thresholds = { excellent: 4, fair: 10 }; // ppm
+      break;
+    case 'voc':
+      thresholds = { excellent: 50, fair: 200 }; // ppb
+      break;
+    case 'nox': // extra pollutant you likely meant
+      thresholds = { excellent: 50, fair: 150 }; // µg/m³ (approximate)
+      break;
+    default:
+      thresholds = { excellent: 50, fair: 100 }; // fallback for unknowns
+  }
+
+  // Apply threshold logic (WHO/EPA-based)
+  if (value <= thresholds.excellent) {
+    return '😊'; // Excellent air quality
+  } else if (value <= thresholds.fair) {
+    return '🙂'; // Fair / moderate air quality
+  } else {
+    return '😷'; // Poor / unhealthy air quality
+  }
+}
+
+
+    function getTooltipText(id) {
+  switch (id) {
+    case 'pm25': return 'Tiny particles that can penetrate deep into your lungs and even enter your bloodstream.<br><span style="color:#4fa3ff;font-weight:500;">Ideal level: Below 35 μg/m³. Use air purifiers indoors on hazy days!</span>';
+    case 'pm10': return 'Larger particles from dust, pollen, and smoke that can irritate your eyes and throat.<br><span style="color:#4fa3ff;font-weight:500;">Ideal level: Below 50 μg/m³. Close windows on dusty days!</span>';
+    case 'nox': return 'Comes from vehicles or factories.<br><span style="color:#4fa3ff;font-weight:500;">Ideal: Below 40 ppb</span>';
+    case 'so2': return 'Produced by burning coal or oil.<br><span style="color:#4fa3ff;font-weight:500;">Ideal: Below 20 ppb</span>';
+    case 'voc': return 'Emitted by sprays, paints, and cleaners.<br><span style="color:#4fa3ff;font-weight:500;">Ideal: Below 200 µg/m³</span>';
+    case 'co': return 'From traffic and enclosed garages.<br><span style="color:#4fa3ff;font-weight:500;">Ideal: Below 9 ppm</span>';
+    case 'no2': return 'A harmful gas mainly from vehicle exhaust and industrial emissions.<br><span style="color:#4fa3ff;font-weight:500;">Ideal: Below 40 ppb</span>';
+
+    default: return '';
+  }
+}
+//animaton sa slider
+document.querySelectorAll('.pollutant').forEach((el, i) => {
+  el.style.animationDelay = `${i * 0.2}s`; // stagger animation
+});
+//tanan sa form tooltipbar ug uodate live analysis
+    function renderForm() {
+      const container = document.getElementById('form-area');
+      container.innerHTML = '';
+
+      pollutants.forEach(p => {
+        const div = document.createElement('div');
+        div.className = 'pollutant';
+
+        const header = document.createElement('div');
+        header.className = 'pollutant-header';
+
+       const info = document.createElement('div');
+info.className = 'info-wrapper';
+info.innerHTML = `
+  <strong>${p.question}</strong>
+  <div class="info">
+    <span class="info-icon"><i class='bxr  bx-help-circle'  style='color:#0a1fde'></i> </span>
+    <div class="tooltip">
+      <strong>${p.technical}</strong><br>${getTooltipText(p.id)}
+    </div>
+  </div>
+  <br><small>${p.technical}</small>
+`;
+
+
+       const spanValue = document.createElement('span');
+spanValue.id = `val-${p.id}`;
+spanValue.innerText = `${p.value} ${p.unit}`; 
+
+
+        const emojiSpan = document.createElement('span');
+        emojiSpan.id = `emoji-${p.id}`;
+        emojiSpan.className = 'emoji';
+      emojiSpan.innerText = getEmoji(p.id, p.value);
+
+
+        header.appendChild(info);
+        header.appendChild(spanValue);
+        header.appendChild(emojiSpan);
+
+        const inputRange = document.createElement('input');
+        inputRange.type = 'range';
+        inputRange.id = `input-${p.id}`;
+        inputRange.min = 0;
+        inputRange.max = p.maxValue;
+        inputRange.step = 1;
+        inputRange.value = p.value;
+
+       inputRange.oninput = (e) => {
+  const v = Number(e.target.value);
+  p.value = v;
+  document.getElementById(`val-${p.id}`).innerText = `${v} ${p.unit}`;
+  document.getElementById(`emoji-${p.id}`).innerText = getEmoji(p.id, v);
+
+
+  updateLiveAnalysis();
+  barLiveAnalysis();
+};
+
+        div.appendChild(header);
+        div.appendChild(inputRange);
+        container.appendChild(div);
+      });
+
+      // initial update
+      updateLiveAnalysis();
+      barLiveAnalysis();
+    }
+
+    function updateLiveAnalysis() {
+  // Update displayed pollutant values beside sliders
+  pollutants.forEach(p => {
+    const elem = document.querySelector(`.val-${p.id}`);
+    if (elem) elem.innerText = `${p.value} ${p.unit}`;
+  });
+
+  // Just display the current values — no computed "score"
+  const emojiElem = document.querySelector('.score-info .emoji');
+  const h3Elem = document.querySelector('.score-info h3');
+  const noteElem = document.querySelector('.score-info .note');
+
+  if (h3Elem) h3Elem.innerText = "Awaiting User Input";
+  if (emojiElem) emojiElem.innerText = "🤖";
+  if (noteElem) noteElem.innerText = "Click 'Analyze my Air Quality' to see result.";
+}
+
+function barLiveAnalysis() {
+  pollutants.forEach(p => {
+    const bar = document.getElementById(`bar-${p.id}`);
+    const label = document.getElementById(`text-${p.id}`);
+    if (bar && label) {
+      const percent = (p.value / p.maxValue) * 100;
+      bar.value = percent;
+     label.innerText = '';  // blank
+  // no unit here
+    }
+  });
+}
+
+// 
+    // initial render
+    renderForm();
+  </script>
+<!--script sa sliders-->
+  <script>
+document.querySelectorAll('input[type="range"]').forEach(slider => {
+  const update = () => {
+    const val = ((slider.value - slider.min) / (slider.max - slider.min)) * 100;
+    slider.style.background = `linear-gradient(to right, #0a0a1a ${val}%, #e8e9f0 ${val}%)`;
+  };
+  slider.addEventListener('input', update);
+  update(); // run once on load
+});
+
+</script>
+<script>
+  //dili sha mo slider after analyze button
+document.getElementById('check-btn').addEventListener('click', () => {
+  // 1️⃣ Hide the analyze button
+  const analyzeBtn = document.getElementById('check-btn');
+  analyzeBtn.style.display = 'none';
+
+  // 2️⃣ Freeze sliders and hide thumbs
+  document.querySelectorAll('.pollutant input[type="range"]').forEach(slider => {
+    slider.disabled = true;
+    slider.classList.add('frozen');
+    slider.style.pointerEvents = 'none';
+
+    const val = ((slider.value - slider.min) / (slider.max - slider.min)) * 100;
+    slider.style.background = `linear-gradient(to right, black ${val}%, #e8e9f0 ${val}%)`;
+  });
+
+  // 3️⃣ Keep original animation
+  document.querySelectorAll('.pollutant').forEach((el, i) => {
+    el.style.animationDelay = `${i * 0.2}s`;
+  });
+
+  // 4️⃣ Show tips1 when analyzed
+  // 4️⃣ Show tips1 when analyzed, hide original tips
+document.getElementById('tips').style.display = 'none';
+document.getElementById('tips1').style.display = 'block';
+
+  // 5️⃣ Add “Check Again” button below the grid container
+  const gridContainer = document.querySelector('.input-tips-grid');
+const inputCard = document.querySelector('.input-card');
+
+  if (!document.getElementById('check-again-btn')) {
+    const againBtn = document.createElement('button');
+    againBtn.id = 'check-again-btn';
+    againBtn.textContent = "⚡ Check Again";
+
+    inputCard.appendChild(againBtn);
+
+
+    // Refresh page when clicked
+    againBtn.addEventListener('click', () => {
+      location.reload();
+    });
+  }
+});
+</script>
+
+ 
+<script>
+  // Connect Flask
+  async function getCluster() {
+    // Get user input values
+    const pm25 = parseFloat(document.getElementById("input-pm25").value);
+    const pm10 = parseFloat(document.getElementById("input-pm10").value);
+    const nox = parseFloat(document.getElementById("input-nox").value);
+    const so2 = parseFloat(document.getElementById("input-so2").value);
+    const voc = parseFloat(document.getElementById("input-voc").value);
+    const co = parseFloat(document.getElementById("input-co").value);
+    const no2 = parseFloat(document.getElementById("input-no2").value);
+
+    const data = { pm25, pm10, nox, so2, voc, co, no2 };
+
+    try {
+      // Use relative path instead of full URL
+      const response = await fetch("/predict", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data)
+      });
+
+      if (!response.ok) throw new Error("Network response was not ok");
+
+      const result = await response.json();
+      const cluster = result.cluster;
+
+      // Variables for display info
+      let emoji = "";
+      let airQuality = "";
+      let badgeColor = "";
+      let label = "";
+      let description = "";
+      let icon = "";
+      let airInsight = "";
+
+      // Map cluster to meaning
+      if (cluster === 0) {
+        emoji = "😊";
+        icon = "🍃";
+        airQuality = "Clean";
+        badgeColor = "#aeeeb0";
+        label = "🏅 Fresh Air Champion";
+        airInsight = "🌿 The air is clean and refreshing today — perfect for outdoor activities!";
+        description = "Your environment is sustainable and eco-friendly.";
+      } else if (cluster === 1) {
+        emoji = "😷";
+        icon = "💨";
+        airQuality = "Polluted";
+        badgeColor = "#fa918f";
+        label = "⚠️ Air Alert";
+        airInsight = "Air quality is poor. Avoid long outdoor exposure and consider using air purifiers indoors.";
+        description = "Immediate action recommended to improve air conditions.";
+      } else {
+        emoji = "❓";
+        icon = "";
+        airQuality = "Unknown Air Quality";
+        badgeColor = "#999";
+        label = "No Data";
+        airInsight = "🌫️ Air quality data is unavailable. Please try again later.";
+        description = "Cluster result not recognized.";
+      }
+
+      // Display result inside .live-analysis
+      const liveAnalysis = document.querySelector(".live-analysis");
+      liveAnalysis.innerHTML = `
+        <div style="
+          background-color: #f3fdf6;
+          border-radius: 12px;
+          padding: 20px;
+          margin: 10px 0;
+          box-shadow: 0 10px 10px rgba(0, 0, 0, 0.15);
+          width: 100%;
+          box-sizing: border-box;
+          opacity: 0;
+          transform: translateY(20px);
+          animation: fadeUp 1.2s ease forwards;
+        ">
+          <style>
+            @keyframes fadeUp {
+              to {
+                opacity: 1;
+                transform: translateY(0);
+              }
+            }
+          </style>
+
+          <div class="report-main">
+            <div class="score-section">
+              <div class="score-top">
+                <div class="emoji-wrapper">
+                  <div class="emoji-circle">${emoji}</div>
+                  <span class="grade-badge" style="background:${badgeColor};">${icon}</span>
+                </div>
+
+                <div class="score-text">
+                  <h2>${airQuality}</h2>
+                  <p>Air Quality Analysis</p>
+                  <div class="badge">${label}</div>
+                </div>
+              </div>
+
+              <div class="air-insight">
+                <p>${airInsight}</p>
+              </div>
+          </div>
+
+          <div class="report-details">
+            <div class="card">
+              <h4>💊 Health Risk</h4>
+              <h3>${cluster === 0 ? "Minimal Risk" : "High Risk"}</h3>
+              <p>${cluster === 0
+                ? "Safe for outdoor activities and sensitive groups."
+                : "Avoid prolonged outdoor exposure, especially for children and elderly."}
+              </p>
+            </div>
+
+            <div class="card">
+              <h4>📊 Classification</h4>
+              <h3>${cluster === 0 ? "Cluster 0 — Good Air Quality" : "Cluster 1 — Poor Air Quality"}</h3>
+              <p>K-Means Clustering Result</p>
+            </div>
+
+            <div class="card">
+              <h4>🌱 Environmental Impact</h4>
+              <h3>${cluster === 0 ? "Low Impact" : "High Impact"}</h3>
+              <p>${cluster === 0
+                ? "Your environment supports sustainability and health."
+                : "Pollutant levels are affecting air quality and environment."}</p>
+            </div>
+          </div>
+        </div>
+      `;
+    } catch (error) {
+      console.error("Error fetching cluster:", error);
+      document.getElementById("result").innerHTML = `
+        <p style="color:red;">⚠️ Error connecting to Flask backend: ${error}</p>
+      `;
+    }
+  }
+
+  // Button click event
+  document.getElementById("check-btn").addEventListener("click", async () => {
+    const analyzeBtn = document.getElementById("check-btn");
+    analyzeBtn.style.display = "none";
+
+    // Freeze sliders
+    document.querySelectorAll(".pollutant input[type='range']").forEach((slider) => {
+      slider.disabled = true;
+      slider.classList.add("frozen");
+      slider.style.pointerEvents = "none";
+      const val = ((slider.value - slider.min) / (slider.max - slider.min)) * 100;
+      slider.style.background = `linear-gradient(to right, black ${val}%, #e8e9f0 ${val}%)`;
+    });
+
+    window.scrollTo({
+    top: 0,
+    behavior: 'smooth'
+     });
+
+
+    // Hide original tips and show analyzed tips
+    document.getElementById("tips").style.display = "none";
+    document.getElementById("tips1").style.display = "block";
+
+    // Call Flask and display results
+    await getCluster();
+
+    // Add "Check Again" button
+    const inputCard = document.querySelector(".input-card");
+    if (!document.getElementById("check-again-btn")) {
+      const againBtn = document.createElement("button");
+      againBtn.id = "check-again-btn";
+      againBtn.textContent = "⚡ Check Again";
+      inputCard.appendChild(againBtn);
+      againBtn.addEventListener("click", () => location.reload());
+    }
+  });
+</script>
+
+
+</script>
+<!-- <button id="health-btn">Check Flask Status</button>
+<div id="flask-status"></div>
+
+<script>
+document.getElementById('health-btn').addEventListener('click', async () => {
+    const statusDiv = document.getElementById('flask-status');
+    try {
+        // Use relative path instead of full URL
+        const response = await fetch("/health");
+        if (!response.ok) throw new Error('Network response was not ok');
+        const data = await response.json();
+        statusDiv.innerHTML = `<p style="color:green;">✅ Flask is running: ${data.message}</p>`;
+    } catch (error) {
+        statusDiv.innerHTML = `<p style="color:red;">❌ Flask not reachable: ${error}</p>`;
+    }
+});
+</script>
+ -->
+
+
+  </body>
+</html>

@@ -1,0 +1,281 @@
+{% extends 'base.html' %}
+
+{% block title %}AirVision — Air Quality Checker{% endblock %}
+
+{% block content %}
+
+<!-- Hero Section -->
+<section class="hero">
+  <div class="hero-content">
+    <h1 style="text-align:left; max-width:720px; margin:0;">
+      See the Invisible,<br><span>Understand your air.</span>
+    </h1>
+    <p>
+      Discover the air around you with <strong>Airlytic</strong>,
+      a smart web application that tracks pollution levels and promotes healthier breathing.
+    </p>
+    <a href="services" class="btn">Get Started</a>
+  </div>
+  <div class="hero-img">
+    <img src="{{ url_for('static', filename='images/cut.png') }}" alt="Digital Marketing Illustration">
+  </div>
+</section>
+
+<style>
+.hero .word {
+  opacity: 0;
+  display: inline-block;
+  transform: translateY(10px) scale(0.95);
+  color:#fff;
+}
+.hero .word.in {
+  animation: fadeInUp 0.4s cubic-bezier(.2,.9,.3,1) forwards;
+}
+@keyframes fadeInUp {
+  0% {opacity:0; transform:translateY(10px) scale(0.95);}
+  100% {opacity:1; transform:translateY(0) scale(1);}
+}
+</style>
+
+<script>
+const h1 = document.querySelector('.hero h1');
+const parts = h1.innerHTML.split(/(<br\s*\/?>)/i);
+h1.innerHTML = parts.map(p => /<br/i.test(p) ? '<br>' :
+  p.split(/\s+/).map(w => w?`<span class="word">${w}</span>`:'').join(' ')
+).join('');
+const words = h1.querySelectorAll('.word');
+let delay = 200;
+words.forEach(w=>{
+  setTimeout(()=>w.classList.add('in'), delay);
+  delay += 130;
+  if (w.previousSibling && w.previousSibling.nodeName==='BR') delay += 250;
+});
+</script>
+
+<!-- Why Choose Us Section -->
+<section class="why-choose">
+  <h2>Explore Airlytic</h2>
+  <div class="features">
+    <div class="feature">
+      <img src="{{ url_for('static', filename='images/air.png') }}" alt="Air Input Icon" class="icon">
+      <h3>Interactive Air Input</h3>
+      <p>Enter your own air quality data and instantly visualize pollution levels like PM2.5, CO, and NO₂ — making complex air metrics easy to understand.</p>
+    </div>
+    <div class="feature">
+      <img src="{{ url_for('static', filename='images/cluster.png') }}" alt="AI Icon" class="icon">
+      <h3>Smart AI Clustering</h3>
+      <p>Powered by <strong>K-Means</strong> machine learning, AirVision intelligently groups your readings into clear categories: Good, Moderate, or Unhealthy.</p>
+    </div>
+    <div class="feature">
+      <img src="{{ url_for('static', filename='images/feature.png') }}" alt="Medal Icon" class="icon">
+      <h3>Personalized Recommendations</h3>
+      <p>Receive actionable tips to improve your environment — from reducing exposure to pollution to finding ways to breathe cleaner, fresher air.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+.why-choose {
+  text-align: center;
+  padding: 80px 20px;
+  background: #fff;
+}
+.why-choose h2 {
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 40px;
+  color: #1a1a1a;
+}
+.why-choose .features {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  flex-wrap: wrap;
+}
+.why-choose .feature {
+  background: #ffffff;
+  padding: 30px 20px;
+  border-radius: 20px;
+  max-width: 320px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.05);
+  transition: transform 0.3s ease;
+}
+.why-choose .feature:hover { transform: translateY(-8px); }
+.why-choose .feature .icon {
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 20px;
+  display: block;
+}
+.why-choose .feature h3 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #222;
+  margin-bottom: 12px;
+}
+.why-choose .feature p {
+  font-size: 0.95rem;
+  color: #555;
+  line-height: 1.6;
+  max-width: 260px;
+  margin: 0 auto;
+}
+@media (max-width: 768px) {
+  .why-choose .features { flex-direction: column; align-items: center; }
+  .why-choose .feature { max-width: 90%; }
+  .why-choose .feature .icon { width: 56px; height: 56px; }
+}
+</style>
+
+<!-- Quote Section -->
+<section class="quote">
+  <h2>Breathe Smarter, Live Healthier</h2>
+  <p>Discover your air quality today! It only takes a minute to know what you’re breathing.</p>
+  <!-- <a href="login.html" class="btn">Check this out</a> -->
+</section>
+
+<style>
+.quote {
+  text-align: center;
+  padding: 80px 20px;
+  background: linear-gradient(180deg, #2950d1 0%, #372593 50%, #2c35e0 100%);
+  color: #e7e8f9;
+  transform: translateY(40px) scale(0.95);
+  opacity: 0;
+  transition: all 0.8s cubic-bezier(.2,.9,.3,1);
+  box-shadow: 0 12px 30px rgba(8,30,70,0.06);
+  border-radius: 12px;
+}
+.quote.show { transform: translateY(0) scale(1); opacity: 1; }
+</style>
+
+<script>
+const quote = document.querySelector('.quote');
+const observer = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting) quote.classList.add('show');
+  });
+}, {threshold: 0.2});
+observer.observe(quote);
+</script>
+
+<!-- Insights Section -->
+<section class="insights">
+  <div class="insights-content" aria-labelledby="insights-heading">
+    <h2 id="insights-heading">Get Air Quality Insights in 3 Simple Steps</h2>
+    <ul class="features-list" id="features-list">
+      <li style="--i:0">Data-driven air quality analysis using K-Means clustering</li>
+      <li style="--i:1">User-driven air quality evaluation</li>
+      <li style="--i:2">Simple health guidance based on your air quality</li>
+      <li style="--i:3">Quick visual insights</li>
+      <li style="--i:4">Track your local air quality</li>
+    </ul>
+    <a href="services" class="btn">Start Analysis</a>
+  </div>
+  <div class="insights-image">
+    <img src="{{ url_for('static', filename='images/blog1.jpg') }}" alt="Air Quality Analysis Illustration">
+  </div>
+</section>
+
+<!-- Code for blog -->
+<section class="blog-section">
+  <h2 class="blog-title">Featured Curated Contents</h2>
+  <p>Visit Studio Pley and check out our curated section to read the full articles from trusted sources.</p>
+
+  <div class="swiper blogSwiper">
+    <div class="swiper-wrapper">
+
+      <!-- Card 1 -->
+      <div class="card swiper-slide">
+        <div class="card-image">
+          <img src="{{ url_for('static', filename='images/Visual.png') }}" alt="Design Trends" />
+          <div class="card-tag">Visualization</div>
+        </div>
+        <div class="card-content">
+          <h3 class="card-title">K-Means Clustering</h3>
+          <p class="card-text">
+          Learn how K-Means groups air quality readings for clear insights.
+          </p>
+        </div>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="card swiper-slide">
+        <div class="card-image">
+          <img src="{{ url_for('static', filename='images/develop.png') }}" alt="Development" />
+          <div class="card-tag">Development</div>
+        </div>
+        <div class="card-content">
+          <h3 class="card-title">Why Choose Airlytic</h3>
+          <p class="card-text">
+          See how automation improves accuracy and reliability.
+          </p>
+        </div>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="card swiper-slide">
+        <div class="card-image">
+          <img src="{{ url_for('static', filename='images/Learn.png') }}" alt="AI" />
+          <div class="card-tag">Learn</div>
+        </div>
+        <div class="card-content">
+          <h3 class="card-title">Explore how it is implemented</h3>
+          <p class="card-text">
+            Discover how we implement clustering step-by-step.
+          </p>
+        </div>
+      </div>
+
+      <!-- Card 4 -->
+      <div class="card swiper-slide">
+        <div class="card-image">
+          <img src="{{ url_for('static', filename='images/discover.png') }}" alt="Discover" />
+          <div class="card-tag">Discover</div>
+        </div>
+        <div class="card-content">
+          <h3 class="card-title">What we do with your data</h3>
+          <p class="card-text">
+           Turning raw data into actionable environmental alerts.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Navigation & Pagination -->
+    <div class="swiper-pagination"></div>
+    <div class="swiper-button-prev"></div>
+    <div class="swiper-button-next"></div>
+  </div>
+</section>
+<link
+  rel="stylesheet"
+  href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"
+/>
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+<script>
+  const blogSwiper = new Swiper('.blogSwiper', {
+    slidesPerView: 3,
+    spaceBetween: 30,
+    loop: true,
+    navigation: {
+      nextEl: '.swiper-button-next',
+      prevEl: '.swiper-button-prev',
+    },
+    pagination: {
+      el: '.swiper-pagination',
+      clickable: true,
+    },
+    breakpoints: {
+      0: { slidesPerView: 1 },
+      768: { slidesPerView: 2 },
+      1024: { slidesPerView: 3 },
+    },
+  });
+</script>
+
+
+
+
+{% endblock %}
